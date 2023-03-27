@@ -3,15 +3,21 @@ import pandas as pd
 import numpy as np
 
 # Read data
-dorms = pd.read_csv('data/a_house_pref.csv')
-gras = pd.read_csv('data/a_candidate_pref.csv')
+dorms = pd.read_csv('data/2023_house_pref.csv')
+gras = pd.read_csv('data/2023_candidate_pref.csv')
 gras = gras.sort_values(by='idx', ascending=True)
 dorms = dorms.sort_values(by='idx', ascending=True)
+
+# A largeer value will give preference to house--> candidate
+#  preference, while a smaller value will give preference
+#  to candidate --> house preference
+weight = 1000000
 
 dorms.house_id = dorms.house_id - 1
 dorms.iloc[:,4:] = dorms.iloc[:,4:] - 1
 gras.idx = gras.idx - 1
 
+bigN = 999999
 # Formatting matrices 
 p = []
 for j_, j in dorms.iterrows():
@@ -21,11 +27,14 @@ for j_, j in dorms.iterrows():
             a = j.iloc[4:].to_list().index(i.idx)+1
             pj.append(a)
         except:
-            pj.append(999)
-    pj = 1/np.array(pj)
+            pj.append(bigN)
     p.append(pj)
 p = np.array(p)
 p = np.matrix(p).T
+
+# replace so that it is only considered the first 4 preferences
+p[p >= 5] = bigN
+
 
 q = []
 for i_, i in gras.iterrows():
@@ -35,6 +44,9 @@ for i_, i in gras.iterrows():
         qi.append(a)
     q.append(qi)
 q = np.matrix(q)
+
+#print(q[42,:])
+#pause
 
 
 w = np.array(dorms.tier.to_list())
@@ -53,10 +65,9 @@ cols = range(cols)
 
 x = model.addVars(rows, cols, vtype = GRB.BINARY, name='x') 
 
-lamb = 100
 
 # Objective
-obj = sum((1/q[i,j])**w[j]  * lamb*(1+p[i,j]*1)**w[j] * x[i,j] for i in rows for j in cols)
+obj = sum(((1/q[i,j])**w[j] * x[i,j])  + (weight*(1+1/p[i,j])**w[j] * x[i,j]) for i in rows for j in cols)
 model.setObjective(obj)
 
 # Constraints
@@ -67,10 +78,10 @@ model.addConstrs((sum(x[i, j] for i in rows) == 1 for j in cols), name='row_cons
 model.addConstrs((sum(x[i, j] for j in cols) <= 1 for i in rows), name='column_constr')
 
 # no rank 3 or 4 is allowed
-model.addConstrs((x[i, j] == 0 for i in rows for j in cols if q[i,j]>=3), name='rank_3')
+model.addConstrs((x[i, j] == 0 for i in rows for j in cols if q[i,j] >= 3), name='rank_3')
 
-# if dorms did not rank candidate then is not allowes
-model.addConstrs((x[i, j]== 0 for i in rows for j in cols if i not in dorms.iloc[j, 4:].to_list()))
+# if dorms did not rank candidate then is not allowed
+model.addConstrs((x[i, j] == 0 for i in rows for j in cols if i not in dorms.iloc[j, 4:].to_list()))
 
 model.update()                        
 model.optimize()

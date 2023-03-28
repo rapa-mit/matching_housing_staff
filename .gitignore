@@ -4,3 +4,5 @@ data/*
 !data/a_house_pref.csv
 result.csv
 gurobi.lic
+*.pyc
+

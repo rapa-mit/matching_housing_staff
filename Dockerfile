@@ -36,6 +36,7 @@ RUN pip3 install tabulate==0.9.0
 RUN pip3 install matplotlib==3.7.1
 RUN pip3 install pandas
 #RUN pip3 install gurobipy==${GRB_VERSION}
+RUN pip3 install Flask gunicorn
 
 RUN rm -rf /var/lib/apt/lists/*
 

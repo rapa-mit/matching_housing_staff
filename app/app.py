@@ -6,7 +6,7 @@ import os
 import random
 import string
 import pandas as pd
-from src.model_gurobi import main as guorbi_main
+#from src.model_gurobi import main as guorbi_main
 from src.utils import *
 
 #from ast import literal_eval
@@ -64,7 +64,7 @@ def uploadFile():
         f.save(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv'))
         
         # SOLVE PROBLEM
-        guorbi_main()
+        #guorbi_main()
 
         #print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv')))
         #print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'house_pref.csv')))

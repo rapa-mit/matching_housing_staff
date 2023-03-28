@@ -41,7 +41,7 @@ RUN rm -rf /var/lib/apt/lists/*
 # ADD app app
 # ADD models models
 # ADD run_local.sh run_local.sh
-ADD model_gurobi.py model_gurobi.py
+# ADD model_gurobi.py model_gurobi.py
 
 WORKDIR /app
 CMD ["sh", "start_script.sh"]

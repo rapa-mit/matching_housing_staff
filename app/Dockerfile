@@ -37,8 +37,8 @@ RUN pip3 install Flask gunicorn
 
 RUN rm -rf /var/lib/apt/lists/*
 
-ADD data data
-ADD app app
+# ADD data data
+# ADD app app
 # ADD models models
 # ADD run_local.sh run_local.sh
 ADD model_gurobi.py model_gurobi.py

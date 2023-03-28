@@ -40,6 +40,7 @@ RUN rm -rf /var/lib/apt/lists/*
 ADD app.py app.py
 ADD wsgi.py wsgi.py
 ADD gunicorn_config.py gunicorn_config.py
+ADD gurobi.lic gurobi.lic
 ADD src src
 ADD static static
 ADD templates templates

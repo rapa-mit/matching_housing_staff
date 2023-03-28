@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+<link rel="stylesheet" type = "text/css" href="../static/styles.css">
+
+<div class="max-width">
+<script src="https://distill.pub/template.v1.js"></script>
+<script src="https://d3js.org/d3.v4.min.js"></script>
+<script src="http://d3js.org/d3-selection-multi.v1.js"></script>
+<script src="https://unpkg.com/viz.js@1.8.0/viz.js"></script>
+<script src="https://unpkg.com/d3-graphviz@1.6.0/build/d3-graphviz.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="/static/js/single_graph.js"></script>
+<script src="/static/js/custom.js"></script>
+
+
+
+<script type="text/front-matter">
+  title: "GRA-Dorm Assigment"
+  {% if not analytic %}
+  description: "We present an improved method of modeling the behaviour of autonomous agents through novel use of knowledge compilation techniques. Starting from discrete state-action time-series data, we are able to extract behavioural insights in a scalable manner."
+  authors:
+  - Raul Radovitzky
+  - Salomón Wollenstein-Betech
+  affiliations:
+  - MIT
+  {% endif %}
+</script>
+
+
+<dt-article>
+  <h1>GRA-Dorm Assigment</h1>
+  <h2>We present a interface to solve the market matching problem for the GRA-Dorm application using the Gale-Shapley Algorithm.</h2>
+  <!-- 
+  <dt-byline></dt-byline>
+  <p>Read the state-action pairs of an agent interacting with the environment</p>
+   <p>We can also cite <dt-cite key="gregor2015draw"></dt-cite> external publications.</p>
+
+  <dt-byline></dt-byline>
+  -->
+
+
+  <h3>Load the GRA and Dorm preference files</h3>
+
+  <p>We load a csv file containing the preferences that GRAs have for dorms. The format of this file is XXX.</p>
+
+  <div id="data-loading-section">
+
+    <div class="input-group mb-3">
+      <div class="input-group-prepend">
+        <label class="input-group-text" for="domain-selection">GRA Preference</label>
+      <form method="POST" enctype="multipart/form-data" action="/uploadFile">
+        <p><input type="file" name="fname_candidates" id="myfile1" accept=".csv"></p>
+        <p><input type="file" name="fname_house" id="myfile2" accept=".csv"></p>
+        <input type="submit">
+      </form>
+
+      </div>
+    </div>
+
+<!-- 
+    <div class="input-group mb-3">
+      <div class="input-group-prepend">
+        <label class="input-group-text" for="domain-selection">Dorm Preference</label>
+      </div>
+      <form method="POST" action="http://localhost:5000/uploader" enctype="multipart/form-data" action="/uploadFile">
+        <p><input type="file" name="fname_house" id="fname_house" accept=".csv"></p>
+        <input type="submit">
+      </form>
+    </div>
+
+    <button id="data-load-button" onclick="uploadFile()" class="btn btn-dark">Load</button>
+
+
+    <button id="show-load-button" onclick="show_data()" class="btn btn-dark">Show data</button>
+  -->
+
+  <br /><br /><br />
+
+
+<dt-appendix>
+</dt-appendix>
+
+<script type="text/bibliography">
+  @article{gregor2015draw,
+    title={DRAW: A recurrent neural network for image generation},
+    author={Gregor, Karol and Danihelka, Ivo and Graves, Alex and Rezende, Danilo Jimenez and Wierstra, Daan},
+    journal={arXivreprint arXiv:1502.04623},
+    year={2015},
+    url={https://arxiv.org/pdf/1502.04623.pdf}
+  }
+</script>
+</dt-article>

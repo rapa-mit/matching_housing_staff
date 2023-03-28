@@ -1,0 +1,182 @@
+ /* myStyle.css */
+
+
+  .fake-img {
+      background: none;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 0px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 12px;
+  }
+
+  #condition-list {
+    overflow-y: auto;
+    height: 800px;
+    font-size: 0.8em;
+  }
+
+  #graph {
+    /* Just an example */
+    height: 700px;
+  }
+  #graph svg {
+    height: 700px;
+    width: 100%;
+  }
+
+  #DNFtree2
+  .node circle {
+    fill: #fff;
+    stroke: steelblue;
+    stroke-width: 3px;
+    !important;
+    }
+  .node text {
+    font: 12px sans-serif;
+    !important;
+    }
+  .link {
+    fill: none;
+    stroke: #ccc;
+    stroke-width: 2px;
+    !important;
+  }
+  #CNFtree2
+  .node circle {
+    fill: #fff;
+    stroke: steelblue;
+    stroke-width: 3px;
+    !important;
+    }
+  .node text {
+    font: 12px sans-serif;
+    !important;
+    }
+  .link {
+    fill: none;
+    stroke: #ccc;
+    stroke-width: 2px;
+    !important;
+  }
+    div.tooltip {
+        position: absolute;
+        background-color: white;
+        max-width; 200px;
+        height: auto;
+        padding: 1px;
+        border-style: solid;
+        border-radius: 4px;
+        border-width: 1px;
+        box-shadow: 3px 3px 10px rgba(0, 0, 0, .5);
+        pointer-events: none;
+      }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 90px;
+    height: 34px;
+  }
+
+  .switch input {display:none;}
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: black;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  input:checked + .slider {
+    background-color: #2ab934;
+  }
+
+  input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+  }
+
+  input:checked + .slider:before {
+    -webkit-transform: translateX(55px);
+    -ms-transform: translateX(55px);
+    transform: translateX(55px);
+  }
+
+  /*------ ADDED CSS ---------*/
+  .on
+  {
+    display: none;
+  }
+
+  .on, .off
+  {
+    color: white;
+    position: absolute;
+    transform: translate(-50%,-50%);
+    top: 50%;
+    left: 50%;
+    font-size: 14px;
+  }
+
+  input:checked+ .slider .on
+  {display: block;}
+
+  input:checked + .slider .off
+  {display: none;}
+
+  /*--------- END --------*/
+
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 50px;
+  }
+
+  .slider.round:before {
+    border-radius: 50%;}
+
+  select {
+  margin: 0px;
+  width: 110px;
+  padding: 5px 35px 5px 5px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  height: 30px;
+  }
+
+  /* CAUTION: IE hackery ahead */
+  select::-ms-expand {
+      display: none; /* remove default arrow in IE 10 and 11 */
+  }
+
+  /* target Internet Explorer 9 to undo the custom arrow */
+  @media screen and (min-width:0\0) {
+      select {
+          background:none\9;
+          padding: 2px\9;
+      }
+  }
+
+  input[type=button], input[type=submit], input[type=reset] {
+    background-color: rgb(245,245,245);
+    border: 1px solid #ccc;
+    color: black;
+    padding: 5px 15px 5px 5px;
+    text-decoration: none;
+    margin: 1px 2px ;
+    cursor: pointer;
+  }

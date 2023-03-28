@@ -31,10 +31,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip3 install numpy==1.24.2
-RUN pip3 install scipy==1.10.1
-RUN pip3 install tabulate==0.9.0
-RUN pip3 install matplotlib==3.7.1
-RUN pip3 install pandas
+RUN pip3 install pandas==1.5.3
 #RUN pip3 install gurobipy==${GRB_VERSION}
 RUN pip3 install Flask gunicorn
 
@@ -42,8 +39,8 @@ RUN rm -rf /var/lib/apt/lists/*
 
 ADD data data
 ADD app app
-ADD models models
-ADD run_local.sh run_local.sh
+# ADD models models
+# ADD run_local.sh run_local.sh
 ADD model_gurobi.py model_gurobi.py
 
 WORKDIR /app

@@ -6,7 +6,7 @@ import os
 import random
 import string
 import pandas as pd
-#from src.model_gurobi import main as guorbi_main
+from src.model_gurobi import main as guorbi_main
 from src.utils import *
 
 #from ast import literal_eval

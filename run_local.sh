@@ -1,2 +1,2 @@
 #!/bin/bash
-docker run -p 8080:8000 -v `pwd`/app:/app -t -i gra-dorm-matching:0.0 /bin/bash -c "cd /app; ./start_script.sh"
+docker run -p 8080:8000 -t -i  --env=GRB_CLIENT_LOG=3 --volume=$PWD/gurobi.lic:/opt/gurobi/gurobi.lic:ro my-gurobi-app

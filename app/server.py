@@ -6,7 +6,7 @@ import os
 import random
 import string
 import pandas as pd
-#from src import trace as tr
+from src.model_gurobi import main as guorbi_main
 from src.utils import *
 
 from ast import literal_eval
@@ -60,12 +60,14 @@ def uploadFile():
         data_filename_f = secure_filename(f.filename)
         filepath_g = os.path.join(app.config['FILE_UPLOADS'], g.filename)
         filepath_f = os.path.join(app.config['FILE_UPLOADS'], f.filename)
-        g.save(filepath_g)
-        f.save(filepath_f)
+        g.save(os.path.join(app.config['FILE_UPLOADS'], 'house_pref.csv'))
+        f.save(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv'))
+        
         # SOLVE PROBLEM
+        guorbi_main()
 
-        print(pd.read_csv(filepath_f))
-        print(pd.read_csv(filepath_g))
+        #print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv')))
+        #print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'house_pref.csv')))
         result = pd.read_csv('static/file_uploads/result.csv')
         print(result)
         return render_template('index2.html',  tables=[result.to_html()], titles=result.columns.values)

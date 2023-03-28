@@ -64,11 +64,11 @@ def uploadFile():
         f.save(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv'))
         
         # SOLVE PROBLEM
-        #guorbi_main()
+        guorbi_main()
 
-        #print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv')))
-        #print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'house_pref.csv')))
-        result = pd.read_csv('static/file_uploads/candidate_pref.csv')
+        print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv')))
+        print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'house_pref.csv')))
+        result = pd.read_csv('static/file_uploads/result.csv')
         print(result)
         return render_template('index2.html',  tables=[result.to_html()], titles=result.columns.values)
         #return render_template('bootstrap_table.html', title='Bootstrap Table', users=users)

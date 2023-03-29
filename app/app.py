@@ -52,9 +52,10 @@ def analytic_get(code):
 def uploadFile():
     if request.method == 'POST':
       # upload file flask
-        print(request.files)
         f = request.files.get('fname_house')
         g = request.files.get('fname_candidates')
+        lamb=request.form['lambda']
+        lamb = float(lamb)
         # Extracting uploaded file name
         data_filename_g = secure_filename(g.filename)
         data_filename_f = secure_filename(f.filename)
@@ -64,35 +65,33 @@ def uploadFile():
         f.save(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv'))
         
         # SOLVE PROBLEM
-        guorbi_main()
-
-        print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv')))
-        print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'house_pref.csv')))
+        guorbi_main(lamb)
         result = pd.read_csv('static/file_uploads/result.csv')
-        print(result)
-        #return render_template('index2.html',  tables=[result.to_html()], titles=result.columns.values)
-        #return render_template('bootstrap_table.html', title='Bootstrap Table', users=users)
-        #return render_template("index.html")
         return render_template("index.html", submission_successful=True)
+    return render_template("index.html")
 
+@app.route('/resolveLambda', methods=['GET', 'POST'])
+def resolveLambda():
+    if request.method == 'POST':
+        lamb=request.form['lambda']
+        lamb = float(lamb)
+        # SOLVE PROBLEM
+        guorbi_main(lamb)
+        df = pd.read_csv('static/file_uploads/result.csv')
+        df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
+        return render_template('index.html',  tables=[df.to_html(classes='data')], titles=df.columns.values, 
+        results_successful=True)
+    return render_template("index.html")
         #return render_template("index.html")
 
 
 
 @app.route('/seeResult', methods=['GET', 'POST'])
 def seeResult():
-    #result = pd.read_csv('static/file_uploads/result.csv')
-    #return render_template('index2.html',  tables=[result.to_html()], titles=result.columns.values)
-    print('Hola Salo')
-    #result = pd.read_csv('static/file_uploads/result.csv')
     df = pd.read_csv('static/file_uploads/result.csv')
-    print(df)
-    #render_template("index.html", column_names=df.columns.values, row_data=list(df.values.tolist()),zip=zip)
-    #gen_error('Was expecting JSON')
+    df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
     return render_template('index.html',  tables=[df.to_html(classes='data')], titles=df.columns.values, 
         results_successful=True)
-    #return render_template('index.html',  tables=[df.to_html(classes='data', header="true")])
-    #return render_template("index.html")
 
 
 @app.route('/downloadResult', methods=['GET', 'POST']) # this is a job for GET, not POST

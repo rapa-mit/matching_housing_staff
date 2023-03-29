@@ -2,7 +2,7 @@ from gurobipy import *
 import pandas as pd
 import numpy as np
 
-def main():
+def main(lambd=1):
 	# Read data
 	dorms = pd.read_csv('static/file_uploads/house_pref.csv')
 	gras = pd.read_csv('static/file_uploads/candidate_pref.csv')
@@ -12,7 +12,7 @@ def main():
 	# A largeer value will give preference to house--> candidate
 	#  preference, while a smaller value will give preference
 	#  to candidate --> house preference
-	weight = 1000000
+	weight = lambd
 
 	dorms.house_id = dorms.house_id - 1
 	dorms.iloc[:,4:] = dorms.iloc[:,4:] - 1
@@ -89,7 +89,7 @@ def main():
 
 	solution = model.getAttr('x', x)
 	solution2 = {k:v for k,v in solution.items() if v==1}
-	print('\n\n-------------- Assignments ---------------------')
+	#print('\n\n-------------- Assignments ---------------------')
 	lis = []
 	for pair, v in solution2.items():
 		i,j = pair
@@ -103,9 +103,9 @@ def main():
 		rank_cd = q[i,j]
 		lis.append([dorm, candidate, tier, rank_dc, rank_cd])
 	df = (pd.DataFrame(lis, columns=['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']))
-	print(df.sort_values(by='House', ascending=True))
-	print('----------------------------------------------------')
-	print('\n\n')
+	#print(df.sort_values(by='House', ascending=True))
+	#print('----------------------------------------------------')
+	#print('\n\n')
 	df.to_csv('static/file_uploads/result.csv')
 
 if __name__ == "__main__":

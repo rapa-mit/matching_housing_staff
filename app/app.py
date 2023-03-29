@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, send_file
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 
@@ -70,11 +70,56 @@ def uploadFile():
         print(pd.read_csv(os.path.join(app.config['FILE_UPLOADS'], 'house_pref.csv')))
         result = pd.read_csv('static/file_uploads/result.csv')
         print(result)
-        return render_template('index2.html',  tables=[result.to_html()], titles=result.columns.values)
+        #return render_template('index2.html',  tables=[result.to_html()], titles=result.columns.values)
         #return render_template('bootstrap_table.html', title='Bootstrap Table', users=users)
         #return render_template("index.html")
-    return render_template("index.html")
+        return render_template("index.html")
 
+
+
+@app.route('/seeResult', methods=['GET', 'POST'])
+def seeResult():
+    #result = pd.read_csv('static/file_uploads/result.csv')
+    #return render_template('index2.html',  tables=[result.to_html()], titles=result.columns.values)
+    print('Hola Salo')
+    #result = pd.read_csv('static/file_uploads/result.csv')
+    df = pd.read_csv('static/file_uploads/result.csv')
+    print(df)
+    #render_template("index.html", column_names=df.columns.values, row_data=list(df.values.tolist()),zip=zip)
+    #gen_error('Was expecting JSON')
+    return render_template('index2.html',  tables=[df.to_html(classes='data')], titles=df.columns.values)
+    #return render_template('index.html',  tables=[df.to_html(classes='data', header="true")])
+    #return render_template("index.html")
+
+
+@app.route('/downloadResult', methods=['GET', 'POST']) # this is a job for GET, not POST
+def plot_csv():
+    return send_file(
+        'static/file_uploads/result.csv',
+        mimetype='text/csv',
+        download_name='Result.csv',
+        as_attachment=True
+    )
+
+
+@app.route('/downloadExampleHouse', methods=['GET', 'POST']) # this is a job for GET, not POST
+def downloadExampleHouse():
+    return send_file(
+        'static/file_uploads/a_house_pref.csv',
+        mimetype='text/csv',
+        download_name='House.csv',
+        as_attachment=True
+    )
+
+
+@app.route('/downloadExampleStaff', methods=['GET', 'POST']) # this is a job for GET, not POST
+def downloadExampleStaff():
+    return send_file(
+        'static/file_uploads/a_candidate_pref.csv',
+        mimetype='text/csv',
+        download_name='Staff.csv',
+        as_attachment=True
+    )
 
 
 @app.route('/load-data', methods=['GET','POST'])

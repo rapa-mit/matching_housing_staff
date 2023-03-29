@@ -1,14 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'index.html' %}
+
+{% block content %}
+    <h1>{% block title %} Index {% endblock %}</h1>
+    <h1>Hello World!</h1>
+    <h2>Welcome to FlaskApp!</h2>
+    <h3>{{ utc_dt }}</h3>
+{% endblock %}
 
 {% for table in tables %}
-            {{titles[loop.index]}}
-            {{ table|safe }}
+          {{titles[loop.index]}}
+          {{ table|safe }}
 {% endfor %}
-</body>
-</html>
+
+
+<br /><br />
+
+<div class="input-group mb-3">
+<form action="/downloadResult" enctype="multipart/form-data" method="POST"> 
+    <input type="submit" value="Download Result" id="button1" >
+</form>
+</div>

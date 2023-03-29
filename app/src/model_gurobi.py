@@ -68,7 +68,7 @@ def main():
 
 
 	# Objective
-	obj = sum(((1/q[i,j])**w[j] * x[i,j])  + (weight*(1+1/p[i,j])**w[j] * x[i,j]) for i in rows for j in cols)
+	obj = sum(((1/q[i,j])*w[j] * x[i,j])  + (weight*(1/p[i,j])*w[j] * x[i,j]) for i in rows for j in cols)
 	model.setObjective(obj)
 
 	# Constraints

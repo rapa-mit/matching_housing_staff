@@ -4,12 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
-</script>
-<script type="text/javascript"
-  src="http://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
+
 
 <link rel="stylesheet" type = "text/css" href="../static/styles.css">
 
@@ -30,7 +25,7 @@
 <script type="text/front-matter">
   title: "Housing-Staff Assigment"
   {% if not analytic %}
-  description: "We present an improved method of modeling the behaviour of autonomous agents through novel use of knowledge compilation techniques. Starting from discrete state-action time-series data, we are able to extract behavioural insights in a scalable manner."
+  description: "."
   authors:
   - Salomón Wollenstein-Betech: 1 
   - Tasha N Coppett: 2
@@ -45,7 +40,7 @@
 
 <dt-article>
   <h1>Housing-Staff Assigment</h1>
-  <h2>We present a interface to solve the market matching problem for the Housing-Staff application using the Branch and Bound Algorithm using Gurobi.</h2>
+  <h2>We present an interface to solve the market matching problem for the Housing-Staff application using the Branch and Bound Algorithm using Gurobi.</h2>
  <dt-byline></dt-byline>
 
   <h3>Problem formulation</h3>
@@ -64,7 +59,7 @@ $$     x_{ij} \in \{0,1\} $$
 
 
 
-<h3>Download example files for input</h3>
+<h3>Download example files for input containgin $p$ and $q$</h3>
 <div id="data-loading-section">
  <form action="/downloadExampleHouse" enctype="multipart/form-data" method="POST"> 
     <input type="submit" value="House Pref" id="button1" class="btn btn-dark" >
@@ -96,6 +91,8 @@ $$     x_{ij} \in \{0,1\} $$
       </form>
     
     
+{% if submission_successful %}
+    <p style="color:green;">Loaded and solved! </p>
 
 
     <div class="input-group mb-3">
@@ -103,9 +100,12 @@ $$     x_{ij} \in \{0,1\} $$
         <input type="submit" value="See Results"  id="button1" class="btn btn-dark" >
     </form>
     </div>
-    
+{% endif %}
+
+
+{% if results_successful %}
 {% for table in tables %}
-          {{titles[loop.index]}}
+         
           {{ table|safe }}
 {% endfor %}
 
@@ -117,6 +117,7 @@ $$     x_{ij} \in \{0,1\} $$
     <input type="submit" value="Download Result" id="button1" class="btn btn-dark" >
 </form>
 </div>
+{% endif %}
 
   <br /><br /><br />
 

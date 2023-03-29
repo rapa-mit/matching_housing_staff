@@ -73,7 +73,9 @@ def uploadFile():
         #return render_template('index2.html',  tables=[result.to_html()], titles=result.columns.values)
         #return render_template('bootstrap_table.html', title='Bootstrap Table', users=users)
         #return render_template("index.html")
-        return render_template("index.html")
+        return render_template("index.html", submission_successful=True)
+
+        #return render_template("index.html")
 
 
 
@@ -87,7 +89,8 @@ def seeResult():
     print(df)
     #render_template("index.html", column_names=df.columns.values, row_data=list(df.values.tolist()),zip=zip)
     #gen_error('Was expecting JSON')
-    return render_template('index2.html',  tables=[df.to_html(classes='data')], titles=df.columns.values)
+    return render_template('index.html',  tables=[df.to_html(classes='data')], titles=df.columns.values, 
+        results_successful=True)
     #return render_template('index.html',  tables=[df.to_html(classes='data', header="true")])
     #return render_template("index.html")
 

@@ -1,10 +1,88 @@
 {% extends 'index.html' %}
 
 {% block content %}
-    <h1>{% block title %} Index {% endblock %}</h1>
-    <h1>Hello World!</h1>
-    <h2>Welcome to FlaskApp!</h2>
-    <h3>{{ utc_dt }}</h3>
+
+
+
+<br /><br />
+
+<p>You can modify the \(\lambda\) parameter below. A higher value favors the House's preferences while a smaller value favors the Candidate's preferences</p>
+
+
+<div id="slider"></div>
+
+
+  <script>
+    var val;
+    $("#slider").roundSlider({
+      circleShape: "custom-quarter",
+      radius: 50,
+      min: 0.01,
+      max: 2,
+      step: .01,
+      value: 0.5,
+      startAngle: 45,
+      width: 20,
+      // showTooltip: false,
+      tooltipFormat: "tooltipVal1",
+      handleShape: "dot",
+      sliderType: "min-range",
+      change: function () {
+        var obj1 = $("#slider").data("roundSlider");
+        val = obj1.getValue();
+        value: 0.01;
+        $.ajax({
+              url: '/resolveLambda',
+              type: 'GET',
+              data:  { slider_val : val }, 
+              success: function(data){
+                  $('#outputaa').html(data['result']).show()
+
+              }
+          });
+      }
+    });
+  </script>
+
+
+<script type=text/javascript>
+    var slide = document.getElementById('slide');
+    var sliderDiv = document.getElementById("sliderAmount");
+    var current = $('lambda-form');
+    slide.oninput = function(){
+      // var form_data = document.getElementById('slide');
+      sliderDiv.innerHTML = this.value;
+        $.ajax({
+                url: '/resolveLambda',
+                type: 'POST',
+                data:  current.serialize(), //$('lambda-form')[0],
+                success: function(data){
+                    $('#outputaa').html(data['result']).show()
+                    // alert(data);
+                    // alert(data.volume);             // works with jsonify()
+                    // console.log(current);
+                }
+            });
+    }
+</script>
+
+
+<div id="outputaa"> </div>
+
+
+
+
+<br /><br />
+
+<div class="input-group mb-3">
+<form action="/downloadResult" enctype="multipart/form-data" method="POST"> 
+    <input type="submit" value="Download Result" id="button1" class="btn btn-dark" >
+</form>
+</div>
+
+
+
+
 {% endblock %}
 
 {% for table in tables %}
@@ -13,10 +91,4 @@
 {% endfor %}
 
 
-<br /><br />
-
-<div class="input-group mb-3">
-<form action="/downloadResult" enctype="multipart/form-data" method="POST"> 
-    <input type="submit" value="Download Result" id="button1" >
-</form>
-</div>
+=

@@ -42,6 +42,13 @@ def api_get():
     return render_template('index.html', analytic=False, code=None)
 
 
+@app.route('/_seeResult', methods=['GET', 'POST'])
+def _seeResult():
+    df = pd.read_csv('static/file_uploads/result.csv')
+    df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
+    return jsonify({'result' : df.to_html()})
+
+
 @app.route('/display-analytic/<code>', methods=['GET'])
 def analytic_get(code):
     return render_template('index.html', analytic=True, code=code)
@@ -51,10 +58,11 @@ def analytic_get(code):
 @app.route('/uploadFile', methods=['GET', 'POST'])
 def uploadFile():
     if request.method == 'POST':
+        print(request.args.get('staff'))
       # upload file flask
         f = request.files.get('fname_house')
         g = request.files.get('fname_candidates')
-        lamb=request.form['lambda']
+        lamb=0.1
         lamb = float(lamb)
         # Extracting uploaded file name
         data_filename_g = secure_filename(g.filename)
@@ -66,23 +74,27 @@ def uploadFile():
         
         # SOLVE PROBLEM
         guorbi_main(lamb)
-        result = pd.read_csv('static/file_uploads/result.csv')
-        return render_template("index.html", submission_successful=True)
-    return render_template("index.html")
+        df = pd.read_csv('static/file_uploads/result.csv')
+        df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
+        #return render_template('index2.html', analytic=True, code=code)
+        return jsonify({'result' : df.to_html()})
 
 @app.route('/resolveLambda', methods=['GET', 'POST'])
 def resolveLambda():
-    if request.method == 'POST':
-        lamb=request.form['lambda']
-        lamb = float(lamb)
-        # SOLVE PROBLEM
-        guorbi_main(lamb)
-        df = pd.read_csv('static/file_uploads/result.csv')
-        df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
-        return render_template('index.html',  tables=[df.to_html(classes='data')], titles=df.columns.values, 
-        results_successful=True)
-    return render_template("index.html")
-        #return render_template("index.html")
+    lamb = request.args['slider_val']
+    #print(lamb)
+    #lamb=request.form['lambda']
+    lamb = float(lamb)
+    # SOLVE PROBLEM
+    guorbi_main(lamb)
+    df = pd.read_csv('static/file_uploads/result.csv')
+    df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
+    return jsonify({'result' : df.to_html()})
+    #return jsonify({'result': 'error'})
+        
+        #return render_template('index.html',  tables=[df.to_html(classes='data')], titles=df.columns.values, results_successful=True)
+    #return render_template("index.html")
+        
 
 
 
@@ -90,8 +102,11 @@ def resolveLambda():
 def seeResult():
     df = pd.read_csv('static/file_uploads/result.csv')
     df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
-    return render_template('index.html',  tables=[df.to_html(classes='data')], titles=df.columns.values, 
-        results_successful=True)
+    return 'Hola'
+    #return render_template('index.html',  tables=[df.to_html(classes='data')], titles=df.columns.values,   results_successful=True)
+
+
+
 
 
 @app.route('/downloadResult', methods=['GET', 'POST']) # this is a job for GET, not POST

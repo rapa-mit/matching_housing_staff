@@ -16,6 +16,10 @@ app = Flask(__name__)
 CORS(app)
 
 
+pd.set_option('display.width', 1000)
+pd.set_option('colheader_justify', 'center')
+
+
 # On Bluemix, get the port number from the environment variable PORT
 # When running this app on the local machine, default the port to 8000
 port = int(os.getenv('PORT', 8000))
@@ -46,7 +50,8 @@ def api_get():
 def _seeResult():
     df = pd.read_csv('static/file_uploads/result.csv')
     df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
-    return jsonify({'result' : df.to_html()})
+    df = df.sort_values(by='House')
+    return jsonify({'result' : df.to_html(index=False, classes='mystyle')})
 
 
 @app.route('/display-analytic/<code>', methods=['GET'])
@@ -76,8 +81,9 @@ def uploadFile():
         guorbi_main(lamb)
         df = pd.read_csv('static/file_uploads/result.csv')
         df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
+        df = df.sort_values(by='House')
         #return render_template('index2.html', analytic=True, code=code)
-        return jsonify({'result' : df.to_html()})
+        return jsonify({'result' : df.to_html(index=False, classes='mystyle')})
 
 @app.route('/resolveLambda', methods=['GET', 'POST'])
 def resolveLambda():
@@ -89,7 +95,8 @@ def resolveLambda():
     guorbi_main(lamb)
     df = pd.read_csv('static/file_uploads/result.csv')
     df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
-    return jsonify({'result' : df.to_html()})
+    df = df.sort_values(by='House')
+    return jsonify({'result' : df.to_html(index=False, classes='mystyle')})
     #return jsonify({'result': 'error'})
         
         #return render_template('index.html',  tables=[df.to_html(classes='data')], titles=df.columns.values, results_successful=True)

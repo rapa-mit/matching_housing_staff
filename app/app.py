@@ -2,6 +2,8 @@ from flask import Flask, request, jsonify, render_template, send_file
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 
+from flask_httpauth import HTTPDigestAuth
+
 import os
 import random
 import string
@@ -16,6 +18,10 @@ app = Flask(__name__)
 CORS(app)
 
 
+app.config['SECRET_KEY'] = 'salo'
+auth = HTTPDigestAuth()
+
+
 pd.set_option('display.width', 1000)
 pd.set_option('colheader_justify', 'center')
 
@@ -27,6 +33,14 @@ port = int(os.getenv('PORT', 8000))
 BASE_URL = "http://0.0.0.0:8080"
 
 app.config['FILE_UPLOADS'] = "static/file_uploads/"
+
+
+users = {
+    "salo": "1234",
+    "raul": "sigosiendoelrey"
+}
+
+
 
 def gen_error(msg):
     return {
@@ -41,9 +55,18 @@ def random_string(length=10):
     return ''.join(random.choice(letters) for i in range(length))
 
 
-@app.route('/', methods=['GET'])
-def api_get():
+
+@auth.get_password
+def get_pw(username):
+    if username in users:
+        return users.get(username)
+    return None
+
+@app.route('/')
+@auth.login_required
+def index():
     return render_template('index.html', analytic=False, code=None)
+
 
 
 @app.route('/_seeResult', methods=['GET', 'POST'])
@@ -54,6 +77,7 @@ def _seeResult():
     return jsonify({'result' : df.to_html(index=False, classes='mystyle')})
 
 
+@auth.login_required
 @app.route('/display-analytic/<code>', methods=['GET'])
 def analytic_get(code):
     return render_template('index.html', analytic=True, code=code)
@@ -144,169 +168,6 @@ def downloadExampleStaff():
         download_name='Staff.csv',
         as_attachment=True
     )
-
-
-@app.route('/load-data', methods=['GET','POST'])
-def load_data():
-    if request.method == 'POST':
-        f = request.files['file']
-        f.save(secure_filename(f.filename))
-        return 'file uploaded successfully'
-
-    if request.headers['Content-Type'] == 'application/json':
-
-        settings = request.json
-
-        if 'cache' in settings:
-            dom = settings['cache']['domain']
-            prob = settings['cache']['prob_id']
-            num = settings['cache']['num_traces']
-            traces = tr.load_cached_traces(dom, prob, num)
-
-        elif 'traces' in settings:
-            return gen_error("Cannot handle raw traces just yet.")
-
-        else:
-            return gen_error("Bad payload (should use either 'cache' or 'traces')")
-
-        # Package it up
-        return jsonify({
-            'status': 'success',
-            'data': traces
-        })
-
-    else:
-        return gen_error('Was expecting JSON')
-
-
-@app.route('/generate-analytic', methods=['POST'])
-def generate_analytic():
-    if request.headers['Content-Type'] == 'application/json':
-
-        settings = request.json
-
-        for required in ['encoding_config', 'traces', 'actions', 'fluents']:
-            if required not in settings:
-                return gen_error("Expected %s in the payload" % required)
-
-        # Encode them via the settings
-        cnf, amap, fmap, aux = tr.encode_traces(settings['traces'],
-                                                settings['actions'],
-                                                settings['fluents'],
-                                                settings['encoding_config'])
-
-        # Compile things
-        ddnnf, stats, graph = tr.compile(cnf, aux, amap, fmap)
-
-        code = random_string()
-
-        # TODO: Generate the data required for displaying the analytic
-
-        # Package it up
-        return jsonify({
-            'status': 'success',
-            'text': BASE_URL+'/display-analytic/'+code
-        })
-
-    else:
-        return gen_error('Was expecting JSON')
-
-
-@app.route('/encode', methods=['POST'])
-def encode():
-
-    if request.headers['Content-Type'] == 'application/json':
-
-        settings = request.json
-
-        for required in ['encoding_config', 'traces', 'actions', 'fluents']:
-            if required not in settings:
-                return gen_error("Expected %s in the payload" % required)
-
-        # Encode them via the settings
-        cnf, amap, fmap, aux = tr.encode_traces(settings['traces'],
-                                                settings['actions'],
-                                                settings['fluents'],
-                                                settings['encoding_config'])
-
-        # Package it up
-        return jsonify({
-            'status': 'success',
-            'data': {
-                'cnf': cnf,
-                'action_map': amap,
-                'fluent_map': fmap,
-                'aux_vars': aux
-            }
-        })
-
-    else:
-        return gen_error('Was expecting JSON')
-
-
-@app.route('/compile', methods=['POST'])
-def compile():
-
-    if request.headers['Content-Type'] == 'application/json':
-
-        settings = request.json
-
-        for required in ['cnf', 'aux_vars', 'action_map', 'fluent_map']:
-            if required not in settings:
-                return gen_error("Expected %s in the payload" % required)
-
-        # Compile things
-        ddnnf, stats, graph = tr.compile(settings['cnf'],
-                                         settings['aux_vars'],
-                                         settings['action_map'],
-                                         settings['fluent_map'])
-
-        var_map = {v:k for k,v in settings['action_map'].items()}
-        for k,v in settings['fluent_map'].items():
-            var_map[v] = k
-
-        # Package it up
-        return jsonify({
-            'status': 'success',
-            'data': {
-                'ddnnf': ddnnf,
-                'stats': stats,
-                'network': graph,
-                'var_map': var_map
-            }
-        })
-
-    else:
-        return gen_error('Was expecting JSON')
-
-
-@app.route('/condition', methods=['POST'])
-def condition():
-
-    if request.headers['Content-Type'] == 'application/json':
-
-        settings = request.json
-
-        for required in ['var_map', 'condition', 'ddnnf']:
-            if required not in settings:
-                return gen_error("Expected %s in the payload" % required)
-
-        # Encode them via the settings
-        ddnnf, graph = tr.condition(settings['condition'],
-                                    settings['var_map'],
-                                    settings['ddnnf'])
-
-        # Package it up
-        return jsonify({
-            'status': 'success',
-            'data': {
-                'ddnnf': ddnnf,
-                'network': graph
-            }
-        })
-
-    else:
-        return gen_error('Was expecting JSON')
 
 
 @app.route('/compute_distributions', methods=['POST'])

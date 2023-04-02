@@ -34,6 +34,7 @@ RUN pip3 install numpy==1.24.2
 RUN pip3 install pandas==1.5.3
 #RUN pip3 install gurobipy==${GRB_VERSION}
 RUN pip3 install Flask gunicorn
+RUN pip3 install flask_httpauth
 
 RUN rm -rf /var/lib/apt/lists/*
 

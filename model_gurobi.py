@@ -107,3 +107,7 @@ def main():
 	print('----------------------------------------------------')
 	print('\n\n')
 	df.to_csv('result.csv')
+
+# Run the main function
+if __name__ == '__main__':
+	main()

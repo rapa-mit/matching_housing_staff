@@ -1,0 +1,55 @@
+======================================================================
+Housing Staff Assignment Problem - PuLP Implementation
+======================================================================
+
+Problem size:
+  Candidates: 22
+  Positions:  24
+  Weight parameter (lambda): 0.001
+
+Solving...
+✓ Optimal solution found!
+  Objective value: 15.7499
+
+======================================================================
+ASSIGNMENT RESULTS
+======================================================================
+          House              Candidate  Tier  Rank House-Candidate  Rank Candidate-House
+Alpha Chi Omega          Madison Hobbs     2                     1                     1
+Delta Tau Delta         Hiroya Miyoshi     2                     1                     1
+    Kappa Sigma          Lucas Ehinger     1                     5                     3
+         Maseeh         Raymond Lennon     1                     1                     1
+         Maseeh             Mayowa Oke     1                     1                     1
+         Maseeh           Kyle Lambert     1                     1                     1
+     New Vassar            Kazuki Tojo     1                     1                     1
+     Next House   Georgia Georgostathi     2                     1                     1
+     Next House      Nathalie Verlinde     2                     1                     1
+  Phi Kappa Psi         Monica Petulla     2                     3                     1
+Phi Sigma Kappa            Kaleb Blake     2                     3                     1
+  Pi Lambda Phi               Mia Tian     2                     3                     3
+         Random          Gabriel Saenz     3                     1                     1
+         Random           Aashini Shah     3                     1                     1
+    Sigma Kappa             Sabrina Sy     2                     2                     2
+       Sigma Nu        Dante Christian     2                     3                     1
+        Simmons Sonia Torres Rodriguez     1                     2                     1
+  Xi Fellowship          Hampton Smith     3                     2                     1
+======================================================================
+
+Statistics:
+  Total assignments: 18
+  Candidates placed: 18 / 22 (81.8%)
+  Positions filled: 18 / 24 (75.0%)
+
+  Candidate satisfaction:
+    Average rank: 1.28
+    Got 1st choice: 15 (83.3%)
+    Got top 2: 16 (88.9%)
+
+  House satisfaction:
+    Average rank: 1.83
+    Got 1st choice: 10 (55.6%)
+    Got top 2: 13 (72.2%)
+
+Results saved to: result_pulp.csv
+
+======================================================================

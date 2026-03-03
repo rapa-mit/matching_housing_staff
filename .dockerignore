@@ -1,0 +1,50 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+*.csv
+result*.csv
+!data/**/*.csv
+*.log
+*.lic
+!app/gurobi.lic
+
+# Documentation (don't need in container)
+*.md
+!README.md
+*.txt
+!requirements*.txt
+
+# Testing
+test_*.py
+tests/
+.pytest_cache/
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore

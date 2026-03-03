@@ -8,7 +8,19 @@ import os
 import random
 import string
 import pandas as pd
-from src.model_gurobi import main as guorbi_main
+
+# Use PuLP instead of Gurobi (free, open-source)
+try:
+	from src.model_pulp import main as solver_main
+	SOLVER_NAME = "PuLP/CBC"
+except ImportError:
+	try:
+		from src.model_gurobi import main as solver_main
+		SOLVER_NAME = "Gurobi"
+	except ImportError:
+		print("ERROR: No solver available. Install PuLP or Gurobi.")
+		raise
+
 from src.utils import *
 
 #from ast import literal_eval
@@ -102,12 +114,12 @@ def uploadFile():
         f.save(os.path.join(app.config['FILE_UPLOADS'], 'candidate_pref.csv'))
         
         # SOLVE PROBLEM
-        guorbi_main(lamb)
+        solver_main(filepath_f, filepath_g, lamb)
         df = pd.read_csv('static/file_uploads/result.csv')
-        df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
+        df = df[['House', 'Candidate', 'Tier', 'Rank House-Candidate', 'Rank Candidate-House']]
         df = df.sort_values(by='House')
         #return render_template('index2.html', analytic=True, code=code)
-        return jsonify({'result' : df.to_html(index=False, classes='mystyle')})
+        return jsonify({'result' : df.to_html(index=False, classes='mystyle'), 'solver': SOLVER_NAME})
 
 @app.route('/resolveLambda', methods=['GET', 'POST'])
 def resolveLambda():
@@ -116,7 +128,9 @@ def resolveLambda():
     #lamb=request.form['lambda']
     lamb = float(lamb)
     # SOLVE PROBLEM
-    guorbi_main(lamb)
+    filepath_f = 'static/file_uploads/house_pref.csv'
+    filepath_g = 'static/file_uploads/candidate_pref.csv'
+    solver_main(filepath_f, filepath_g, lamb)
     df = pd.read_csv('static/file_uploads/result.csv')
     df = df[['House', 'Candidate', 'H Tier', 'Rank D-C', 'Rank C-D']]
     df = df.sort_values(by='House')

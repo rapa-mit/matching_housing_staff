@@ -1,0 +1,94 @@
+================================================================================
+DOCKER QUICK START GUIDE
+================================================================================
+
+RECOMMENDED: PuLP Version (No License Needed)
+----------------------------------------------
+
+1. Build the image:
+   $ docker build -f Dockerfile.pulp -t housing-matching-pulp .
+
+2. Run the container:
+   $ docker run -d -p 8081:8000 --name housing-app housing-matching-pulp
+
+3. Access the application:
+   Open browser: http://localhost:8081
+
+4. Stop when done:
+   $ docker stop housing-app
+
+
+Alternative: Gurobi Version (Requires License)
+-----------------------------------------------
+
+1. Ensure you have app/gurobi.lic file
+
+2. Build the image:
+   $ docker build -t housing-matching-gurobi .
+
+3. Run the container:
+   $ docker run -d -p 8080:8000 \
+       --name housing-app-gurobi \
+       housing-matching-gurobi
+
+4. Access: http://localhost:8080
+
+
+Using Docker Compose (Both Versions)
+-------------------------------------
+
+1. Start both services:
+   $ docker-compose up -d
+
+2. Access:
+   - PuLP version: http://localhost:8081 (no license)
+   - Gurobi version: http://localhost:8080 (needs license)
+
+3. Stop all:
+   $ docker-compose down
+
+
+Common Commands
+---------------
+
+View logs:
+  $ docker logs housing-app
+
+Check status:
+  $ docker ps
+
+Remove container:
+  $ docker rm -f housing-app
+
+Remove image:
+  $ docker rmi housing-matching-pulp
+
+
+What's Included
+---------------
+
+✓ Ubuntu 24.04 LTS
+✓ Python 3.12
+✓ Latest packages (2026)
+✓ PuLP (free) or Gurobi 11.0.1
+✓ Flask web interface
+✓ Health checks
+✓ Auto-restart on failure
+
+
+Important Notes
+---------------
+
+1. All Dockerfiles expect files to be in app/ subdirectory
+2. Gurobi license should be at app/gurobi.lic
+3. Data directory is copied into the image
+4. Results are stored in the container (use volumes for persistence)
+
+
+Need Help?
+----------
+
+Full documentation: DOCKER_README.md
+App documentation: README_START_HERE.txt
+
+================================================================================

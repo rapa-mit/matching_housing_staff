@@ -1,0 +1,51 @@
+# Docker Compose for Housing Staff Matching
+# Updated: March 2026
+version: '3.8'
+
+services:
+  # Gurobi-based service (requires license)
+  matching-gurobi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GRB_VERSION: "11.0.1"
+        PYTHON_VERSION: "3.12"
+    container_name: housing-matching-gurobi
+    ports:
+      - "8080:8000"
+    volumes:
+      - ./gurobi.lic:/opt/gurobi/gurobi.lic:ro
+      - ./data:/data:ro
+      - ./static/file_uploads:/app/static/file_uploads
+    environment:
+      - GRB_LICENSE_FILE=/opt/gurobi/gurobi.lic
+      - GRB_CLIENT_LOG=3
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import requests; requests.get('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # PuLP-based service (free, no license)
+  matching-pulp:
+    build:
+      context: .
+      dockerfile: Dockerfile.pulp
+      args:
+        PYTHON_VERSION: "3.12"
+    container_name: housing-matching-pulp
+    ports:
+      - "8081:8000"
+    volumes:
+      - ./data:/data:ro
+      - ./static/file_uploads:/app/static/file_uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import requests; requests.get('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

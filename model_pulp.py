@@ -132,10 +132,14 @@ def main(weight=1.0):
 			f"Candidate_{i}_assignment"
 		)
 	
-	# 3. Reject candidate rankings 5+ (only accept 1-4 where 1=best)
+	# 3. Reject candidate rankings 3+ (only accept 1-2)
+	# 1 = Can see myself as GRA supporting this community
+	# 2 = Can see myself as GRA supporting with reservations
+	# 3 = Cannot see myself as GRA supporting
+	# 4 = Did not interview
 	for i in range(num_candidates):
 		for j in range(num_positions):
-			if q[i, j] >= 5:
+			if q[i, j] >= 3:
 				model += x[(i, j)] == 0, f"Candidate_{i}_rejects_position_{j}"
 	
 	# 4. Reject if house didn't rank candidate (or ranked 6+)

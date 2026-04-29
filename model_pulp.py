@@ -6,12 +6,14 @@ Most portable open-source solution - works on all platforms
 To install: pip install pulp
 """
 
+import os
 import pulp
 import pandas as pd
 import numpy as np
 
 
-def main(weight=1.0):
+def main(weight=1.0, data_dir='data', output='result_pulp.csv',
+         house_file=None, candidate_file=None):
 	"""
 	Solve the housing staff assignment problem using PuLP with CBC solver.
 	
@@ -19,15 +21,31 @@ def main(weight=1.0):
 		weight: Balance factor between candidate and house preferences.
 		        Larger values favor house->candidate preference.
 		        Smaller values favor candidate->house preference.
+		data_dir: Directory containing a_house_pref.csv and a_candidate_pref.csv.
+		          Ignored if house_file/candidate_file are provided.
+		output: Path for the result CSV.
+		house_file: Explicit path to the house preferences CSV (overrides data_dir).
+		candidate_file: Explicit path to the candidate preferences CSV (overrides data_dir).
 	"""
 	print("=" * 70)
 	print("Housing Staff Assignment Problem - PuLP Implementation")
 	print("=" * 70)
 	
+	# Resolve input paths
+	if house_file is None:
+		house_file = os.path.join(data_dir, 'a_house_pref.csv')
+	if candidate_file is None:
+		candidate_file = os.path.join(data_dir, 'a_candidate_pref.csv')
+	
+	print(f"\nInput files:")
+	print(f"  Houses:     {house_file}")
+	print(f"  Candidates: {candidate_file}")
+	print(f"  Output:     {output}")
+	
 	# Read data
 	try:
-		dorms = pd.read_csv('data/a_house_pref.csv')
-		gras = pd.read_csv('data/a_candidate_pref.csv')
+		dorms = pd.read_csv(house_file)
+		gras = pd.read_csv(candidate_file)
 	except FileNotFoundError as e:
 		print(f"ERROR: Could not find data files: {e}")
 		return
@@ -211,8 +229,8 @@ def main(weight=1.0):
 				print(f"    Got top 2: {(valid_dc_ranks <= 2).sum()} ({100*(valid_dc_ranks <= 2).sum()/len(valid_dc_ranks):.1f}%)")
 		
 		# Save results
-		df.to_csv('result_pulp.csv', index=False)
-		print(f"\nResults saved to: result_pulp.csv")
+		df.to_csv(output, index=False)
+		print(f"\nResults saved to: {output}")
 		
 	elif status == 'Infeasible':
 		print("\n✗ ERROR: Problem is infeasible!")
@@ -235,6 +253,23 @@ if __name__ == '__main__':
 	parser.add_argument('--weight', type=float, default=1.0,
 	                    help='Weight for house preferences (default: 1.0). '
 	                         'Larger values favor house->candidate preferences.')
+	parser.add_argument('--data-dir', type=str, default='data',
+	                    help='Directory containing a_house_pref.csv and '
+	                         'a_candidate_pref.csv (default: data). '
+	                         'Use this to switch between rounds, e.g. '
+	                         'data/2026/round2.')
+	parser.add_argument('--house-file', type=str, default=None,
+	                    help='Explicit path to house preferences CSV '
+	                         '(overrides --data-dir).')
+	parser.add_argument('--candidate-file', type=str, default=None,
+	                    help='Explicit path to candidate preferences CSV '
+	                         '(overrides --data-dir).')
+	parser.add_argument('--output', type=str, default='result_pulp.csv',
+	                    help='Output CSV path (default: result_pulp.csv).')
 	
 	args = parser.parse_args()
-	main(weight=args.weight)
+	main(weight=args.weight,
+	     data_dir=args.data_dir,
+	     output=args.output,
+	     house_file=args.house_file,
+	     candidate_file=args.candidate_file)

@@ -321,8 +321,35 @@ def create_excel_report(input_csv, output_xlsx, candidate_file='data/a_candidate
     print(f"  - {sum(v[2] for v in vacant)} vacant positions")
 
 def main():
-    if len(sys.argv) < 2:
-        # Default to reading result_pulp.csv or result.csv
+    import argparse
+    
+    parser = argparse.ArgumentParser(
+        description='Create a formatted Excel report from a matching result CSV.')
+    parser.add_argument('input_csv', nargs='?', default=None,
+                        help='Input result CSV (default: result_pulp.csv or result.csv).')
+    parser.add_argument('output_xlsx', nargs='?', default=None,
+                        help='Output XLSX path (default: derived from input).')
+    parser.add_argument('--candidate-file', type=str,
+                        default='data/a_candidate_pref.csv',
+                        help='Candidate preferences CSV used for unassigned-list '
+                             '(default: data/a_candidate_pref.csv).')
+    parser.add_argument('--house-file', type=str,
+                        default='data/a_house_pref.csv',
+                        help='House preferences CSV used for vacant-list '
+                             '(default: data/a_house_pref.csv).')
+    parser.add_argument('--data-dir', type=str, default=None,
+                        help='Convenience: sets candidate-file and house-file '
+                             'to {data-dir}/a_candidate_pref.csv and '
+                             '{data-dir}/a_house_pref.csv.')
+    
+    args = parser.parse_args()
+    
+    if args.data_dir:
+        args.candidate_file = os.path.join(args.data_dir, 'a_candidate_pref.csv')
+        args.house_file = os.path.join(args.data_dir, 'a_house_pref.csv')
+    
+    # Resolve input/output
+    if args.input_csv is None:
         if os.path.exists('result_pulp.csv'):
             input_csv = 'result_pulp.csv'
             output_xlsx = 'GRA_Assignments_2026.xlsx'
@@ -333,21 +360,22 @@ def main():
             print("Usage: create_excel_report.py [input_csv] [output_xlsx]")
             print("No result CSV files found.")
             return 1
-    elif len(sys.argv) == 2:
-        input_csv = sys.argv[1]
-        output_xlsx = input_csv.replace('.csv', '.xlsx')
     else:
-        input_csv = sys.argv[1]
-        output_xlsx = sys.argv[2]
+        input_csv = args.input_csv
+        output_xlsx = args.output_xlsx or input_csv.replace('.csv', '.xlsx')
     
     print("=" * 70)
     print("Creating Excel Report")
     print("=" * 70)
-    print(f"Input:  {input_csv}")
-    print(f"Output: {output_xlsx}")
+    print(f"Input:      {input_csv}")
+    print(f"Output:     {output_xlsx}")
+    print(f"Candidates: {args.candidate_file}")
+    print(f"Houses:     {args.house_file}")
     print()
     
-    create_excel_report(input_csv, output_xlsx)
+    create_excel_report(input_csv, output_xlsx,
+                        candidate_file=args.candidate_file,
+                        house_file=args.house_file)
     
     print("\n" + "=" * 70)
     print("Report created successfully!")

@@ -2,7 +2,25 @@
 data/*
 !data/a_candidate_pref.csv
 !data/a_house_pref.csv
+
+# Year/round subdirectories: track structure and scripts/docs,
+# but not raw exports or generated algorithm inputs/outputs.
+!data/*/
+!data/*/*/
+!data/*/*.py
+!data/*/*.md
+!data/*/*/*.py
+!data/*/*/*.md
+
+# Raw Google Sheets/Forms exports contain candidate PII -- never commit.
+data/*/*.csv
+data/*/*.xlsx
+data/*/*/*.csv
+data/*/*/*.xlsx
+
 result.csv
+result_pulp_*.csv
+result_pulp_*.xlsx
 run_local.sh
 *.pyc
-
+__pycache__/
